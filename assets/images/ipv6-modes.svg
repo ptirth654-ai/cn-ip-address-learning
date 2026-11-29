@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" fill="none">
+  <!-- Unicast Card -->
+  <rect x="8" y="10" width="224" height="210" rx="16" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+  <rect x="22" y="24" width="84" height="24" rx="12" fill="#EAF3FF"/>
+  <text x="64" y="40" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#2563EB">UNICAST</text>
+  <text x="196" y="40" text-anchor="end" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#52647A">1-to-1</text>
+  <circle cx="56" cy="122" r="18" fill="#2563EB"/>
+  <text x="56" y="126" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Src</text>
+  <path d="M78 122 H164" stroke="#2563EB" stroke-width="2.5"/>
+  <path d="M158 116 L167 122 L158 128" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="188" cy="84" r="13" fill="#EAF3FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <circle cx="188" cy="122" r="16" fill="#16A34A"/>
+  <text x="188" y="126" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Dst</text>
+  <circle cx="188" cy="160" r="13" fill="#EAF3FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="120" y="198" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#52647A">Single source to single interface</text>
+
+  <!-- Multicast Card -->
+  <rect x="248" y="10" width="224" height="210" rx="16" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+  <rect x="262" y="24" width="96" height="24" rx="12" fill="#E8FAFF"/>
+  <text x="310" y="40" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0E7490">MULTICAST</text>
+  <text x="456" y="40" text-anchor="end" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#52647A">1-to-Many</text>
+  <circle cx="296" cy="122" r="18" fill="#06B6D4"/>
+  <text x="296" y="126" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Src</text>
+  <path d="M316 116 L406 86" stroke="#06B6D4" stroke-width="2.2"/>
+  <path d="M316 122 L406 122" stroke="#06B6D4" stroke-width="2.2"/>
+  <path d="M316 128 L406 158" stroke="#DCE7F3" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="426" cy="84" r="15" fill="#16A34A"/>
+  <text x="426" y="88" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Grp</text>
+  <circle cx="426" cy="122" r="15" fill="#16A34A"/>
+  <text x="426" y="126" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Grp</text>
+  <circle cx="426" cy="160" r="13" fill="#F5F9FF" stroke="#DCE7F3" stroke-width="1.5"/>
+  <text x="360" y="198" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#52647A">One packet to subscribed group</text>
+
+  <!-- Anycast Card -->
+  <rect x="488" y="10" width="224" height="210" rx="16" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+  <rect x="502" y="24" width="88" height="24" rx="12" fill="#F3E8FF"/>
+  <text x="546" y="40" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#7C3AED">ANYCAST</text>
+  <text x="696" y="40" text-anchor="end" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#52647A">1-to-Nearest</text>
+  <circle cx="536" cy="122" r="18" fill="#8B5CF6"/>
+  <text x="536" y="126" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Src</text>
+  <path d="M556 114 L646 84" stroke="#8B5CF6" stroke-width="2.6"/>
+  <path d="M556 128 L646 158" stroke="#DCE7F3" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="666" cy="84" r="16" fill="#16A34A"/>
+  <text x="666" y="88" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">Near</text>
+  <circle cx="666" cy="158" r="14" fill="#F5F9FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="666" y="162" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9" font-weight="600" fill="#7C3AED">Far</text>
+  <text x="600" y="198" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#52647A">Delivered to topologically nearest</text>
+</svg>

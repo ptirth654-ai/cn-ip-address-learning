@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="bgCard" x1="0" y1="0" x2="640" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F9FF"/>
+      <stop offset="55%" stop-color="#EAF3FF"/>
+      <stop offset="100%" stop-color="#E8FAFF"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#142B4A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Outer soft canvas -->
+  <rect x="8" y="8" width="624" height="444" rx="28" fill="url(#bgCard)" stroke="#DCE7F3" stroke-width="1.5"/>
+
+  <!-- Subtle dot grid -->
+  <g fill="#2563EB" opacity="0.09">
+    <circle cx="56" cy="52" r="2"/><circle cx="96" cy="52" r="2"/><circle cx="136" cy="52" r="2"/><circle cx="176" cy="52" r="2"/>
+    <circle cx="464" cy="408" r="2"/><circle cx="504" cy="408" r="2"/><circle cx="544" cy="408" r="2"/><circle cx="584" cy="408" r="2"/>
+  </g>
+
+  <!-- Network Connection Lines -->
+  <path d="M138 145 L258 215" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M138 320 L258 238" stroke="#06B6D4" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M358 228 L470 150" stroke="#2563EB" stroke-width="2.5"/>
+  <path d="M358 238 L470 315" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+  <!-- Animated / Highlighted Data Packets -->
+  <g filter="url(#softShadow)">
+    <rect x="175" y="155" width="76" height="28" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <circle cx="190" cy="169" r="4.5" fill="#16A34A"/>
+    <text x="200" y="173" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#142B4A">IPv4 Pkt</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="382" y="160" width="76" height="28" rx="14" fill="#FFFFFF" stroke="#06B6D4" stroke-width="1.5"/>
+    <circle cx="397" cy="174" r="4.5" fill="#06B6D4"/>
+    <text x="407" y="178" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#142B4A">IPv6 Pkt</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="172" y="274" width="72" height="26" rx="13" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <circle cx="186" cy="287" r="4" fill="#8B5CF6"/>
+    <text x="195" y="291" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#142B4A">TTL: 64</text>
+  </g>
+
+  <!-- Computer A (Top Left) -->
+  <g transform="translate(52, 82)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="118" height="106" rx="18" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+    <rect x="26" y="16" width="66" height="42" rx="6" fill="#EAF3FF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="33" y="22" width="52" height="28" rx="3" fill="#FFFFFF"/>
+    <path d="M40 36 L49 42 L59 31 L77 39" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M49 58 V65 M69 58 V65 M40 65 H78" stroke="#142B4A" stroke-width="2" stroke-linecap="round"/>
+    <text x="59" y="82" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#142B4A">Computer A</text>
+    <text x="59" y="96" text-anchor="middle" font-family="monospace" font-size="10" fill="#2563EB">192.168.1.10</text>
+  </g>
+
+  <!-- Computer B (Bottom Left) -->
+  <g transform="translate(52, 266)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="118" height="106" rx="18" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+    <rect x="26" y="16" width="66" height="42" rx="6" fill="#E8FAFF" stroke="#06B6D4" stroke-width="2"/>
+    <rect x="33" y="22" width="52" height="28" rx="3" fill="#FFFFFF"/>
+    <circle cx="59" cy="36" r="8" fill="#EAF3FF" stroke="#2563EB" stroke-width="1.8"/>
+    <path d="M49 58 V65 M69 58 V65 M40 65 H78" stroke="#142B4A" stroke-width="2" stroke-linecap="round"/>
+    <text x="59" y="82" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#142B4A">Computer B</text>
+    <text x="59" y="96" text-anchor="middle" font-family="monospace" font-size="10" fill="#06B6D4">192.168.1.25</text>
+  </g>
+
+  <!-- Central Core Router -->
+  <g transform="translate(248, 162)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="136" height="132" rx="24" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="68" cy="48" r="28" fill="url(#blueGrad)"/>
+    <path d="M68 29 V41 M68 55 V67 M49 48 H61 M75 48 H87" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="68" cy="48" r="5" fill="#FFFFFF"/>
+    <text x="68" y="96" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#142B4A">Core Router</text>
+    <rect x="20" y="104" width="96" height="18" rx="9" fill="#EAF3FF"/>
+    <text x="68" y="116" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="600" fill="#2563EB">192.168.1.1 /24</text>
+  </g>
+
+  <!-- Server (Top Right) -->
+  <g transform="translate(464, 78)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="126" height="114" rx="18" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+    <rect x="28" y="16" width="70" height="16" rx="4" fill="#EAF3FF" stroke="#2563EB" stroke-width="1.8"/>
+    <rect x="28" y="36" width="70" height="16" rx="4" fill="#E8FAFF" stroke="#06B6D4" stroke-width="1.8"/>
+    <rect x="28" y="56" width="70" height="16" rx="4" fill="#EAF3FF" stroke="#3B82F6" stroke-width="1.8"/>
+    <circle cx="38" cy="24" r="2.5" fill="#16A34A"/>
+    <circle cx="38" cy="44" r="2.5" fill="#16A34A"/>
+    <circle cx="38" cy="64" r="2.5" fill="#2563EB"/>
+    <text x="63" y="90" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#142B4A">Web Server</text>
+    <text x="63" y="104" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#2563EB">203.0.113.50</text>
+  </g>
+
+  <!-- Cloud / IPv6 Network Server (Bottom Right) -->
+  <g transform="translate(464, 266)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="126" height="114" rx="18" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+    <rect x="24" y="18" width="78" height="48" rx="12" fill="#F5F9FF" stroke="#8B5CF6" stroke-width="1.8"/>
+    <text x="63" y="40" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#8B5CF6">IPv6 Cloud</text>
+    <text x="63" y="56" text-anchor="middle" font-family="monospace" font-size="9" fill="#52647A">128-bit Routing</text>
+    <text x="63" y="88" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#142B4A">App Server</text>
+    <text x="63" y="102" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#8B5CF6">2001:db8::50</text>
+  </g>
+
+  <!-- Status Pill Bottom Center -->
+  <g transform="translate(184, 396)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="272" height="36" rx="18" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+    <circle cx="20" cy="18" r="5" fill="#16A34A"/>
+    <text x="34" y="22" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#142B4A">Layer 3 Packet Routing • Active</text>
+  </g>
+</svg>
