@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPVERSE – IP Addressing &amp; Protocols</title>
+  <meta
+    name="description"
+    content="IPVERSE – Explore. Connect. Understand. An interactive educational platform for Diploma Engineering Computer Networks covering IP Protocol, IPv4, IPv6, Subnetting, Calculator, Visualizer, and Quiz."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Responsive Navigation Bar -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand" aria-label="IPVERSE Home">
+        <img src="assets/icons/logo.svg" alt="IPVERSE Logo" class="brand-logo" width="36" height="36" />
+        <div class="brand-text">
+          <span class="brand-name">IPVERSE</span>
+          <span class="brand-tag">Explore. Connect. Understand.</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#introduction" class="nav-link">Introduction</a></li>
+        <li><a href="#ipv4" class="nav-link">IPv4</a></li>
+        <li><a href="#ipv6" class="nav-link">IPv6</a></li>
+        <li><a href="#subnetting" class="nav-link">Subnetting</a></li>
+        <li><a href="#comparison" class="nav-link">Comparison</a></li>
+        <li><a href="#calculator" class="nav-link">IP Calculator</a></li>
+        <li><a href="#quiz" class="nav-link">Quiz</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="nav-search" id="navSearchBox">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+            <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="siteSearchInput"
+            placeholder="Search topics, tools..."
+            aria-label="Search IPVERSE topics"
+            autocomplete="off"
+          />
+          <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+        </div>
+
+        <button
+          class="hamburger"
+          id="hamburgerBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         3. HOME PAGE (HERO + FEATURE CARDS + IMPORTANCE OVERVIEW)
+         ========================================================= -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow-badge">WELCOME TO IPVERSE</span>
+          <h1 class="hero-title">Understand the Language of the Internet.</h1>
+          <p class="hero-description">
+            Explore IP addressing, discover IPv4 and IPv6, understand subnetting and learn how
+            devices communicate across modern networks.
+          </p>
+          <div class="hero-cta">
+            <a href="#introduction" class="btn btn-primary">Start Learning</a>
+            <a href="#calculator" class="btn btn-secondary">Explore IP Calculator</a>
+          </div>
+          <div class="hero-quick-links" aria-label="Quick Interactive Tools">
+            <a href="#visualization" class="quick-pill">Network Visualizer</a>
+            <a href="#explorer" class="quick-pill">IP Address Explorer</a>
+            <a href="#study-materials" class="quick-pill">Study Materials</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img
+              src="assets/images/hero-network.svg"
+              alt="Diagram showing computers, core router, web server, cloud server, network links, and IPv4/IPv6 data packets"
+              class="hero-illustration"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Premium Feature Cards -->
+      <div class="container feature-cards-wrap">
+        <div class="feature-grid">
+          <a href="#ipv4" class="feature-card">
+            <img src="assets/icons/ipv4.svg" alt="" class="feature-icon" width="48" height="48" />
+            <h3>IPv4 Addressing</h3>
+            <p>32-bit dotted-decimal addresses, Class A–E schemes, CIDR notation, and reserved IPs.</p>
+            <span class="card-link-text">Explore IPv4 &rarr;</span>
+          </a>
+
+          <a href="#ipv6" class="feature-card">
+            <img src="assets/icons/ipv6.svg" alt="" class="feature-icon" width="48" height="48" />
+            <h3>IPv6 Addressing</h3>
+            <p>128-bit hexadecimal architecture, addressing modes, compression rules, and special prefixes.</p>
+            <span class="card-link-text">Explore IPv6 &rarr;</span>
+          </a>
+
+          <a href="#subnetting" class="feature-card">
+            <img src="assets/icons/subnetting.svg" alt="" class="feature-icon" width="48" height="48" />
+            <h3>Subnetting</h3>
+            <p>Subnet masks, network &amp; broadcast addresses, host formulas, and step-by-step numericals.</p>
+            <span class="card-link-text">Learn Subnetting &rarr;</span>
+          </a>
+
+          <a href="#introduction" class="feature-card">
+            <img src="assets/icons/protocol.svg" alt="" class="feature-icon" width="48" height="48" />
+            <h3>Internet Protocol</h3>
+            <p>Understand Layer 3 packet delivery, header fields, and how devices communicate globally.</p>
+            <span class="card-link-text">Start Basics &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Importance of IP Addressing -->
+      <div class="container importance-wrap">
+        <div class="importance-banner">
+          <div class="importance-text">
+            <span class="section-tag">Why It Matters</span>
+            <h2>Why is IP Addressing Essential in Computer Networks?</h2>
+            <p>
+              Just as every home needs a unique street address to receive postal mail, every
+              computer, smartphone, router, and server connected to a network needs a unique
+              <strong>logical IP address</strong>. Without IP addressing, routers would not know
+              where data packets originate or where to forward them across the Internet.
+            </p>
+          </div>
+          <div class="importance-stats">
+            <div class="mini-stat-card">
+              <span class="stat-value">32-bit</span>
+              <span class="stat-label">IPv4 Address Size (~4.3B IPs)</span>
+            </div>
+            <div class="mini-stat-card">
+              <span class="stat-value">128-bit</span>
+              <span class="stat-label">IPv6 Address Size (3.4 &times; 10<sup>38</sup>)</span>
+            </div>
+            <div class="mini-stat-card">
+              <span class="stat-value">Layer 3</span>
+              <span class="stat-label">Network Layer Logical Routing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. INTRODUCTION TO IP PROTOCOL
+         ========================================================= -->
+    <section id="introduction" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 01 &bull; Fundamentals</span>
+          <h2>Introduction to Internet Protocol (IP)</h2>
+          <p class="section-subtitle">
+            Simple, clear foundations for Diploma Engineering students explaining how the Network
+            Layer identifies devices and delivers data packets.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="info-card">
+            <div class="card-badge badge-blue">Definition</div>
+            <h3>What is the IP Protocol?</h3>
+            <p>
+              <strong>Internet Protocol (IP)</strong> is the primary communication protocol operating
+              at the <strong>Network Layer (Layer 3)</strong> of the OSI model and the Internet
+              Layer of the TCP/IP suite. Its job is to provide logical addressing and route packets
+              from a source device to a destination device across one or more interconnected networks.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Connectionless:</strong> Each packet is routed independently without a prior dedicated circuit.</li>
+              <li><strong>Best-Effort Delivery:</strong> IP forwards packets as reliably as possible; TCP handles error recovery on top.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <div class="card-badge badge-cyan">Core Concept</div>
+            <h3>What is an IP Address?</h3>
+            <p>
+              An <strong>IP Address</strong> is a unique numerical identifier assigned to every
+              network interface (computer, laptop, phone, router, server, or printer) participating
+              in an IP network.
+            </p>
+            <div class="analogy-box">
+              <h4>Real-Life Example: Postal Letter Analogy</h4>
+              <p>
+                Think of sending a physical letter: your home address is the <strong>Source IP</strong>,
+                your friend&rsquo;s address is the <strong>Destination IP</strong>, post offices along
+                the way act like <strong>Routers</strong>, and the sealed envelope carries your
+                message (the <strong>Data Payload</strong>).
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3 mt-24">
+          <article class="info-card">
+            <h3>Why IP Addressing is Needed</h3>
+            <ul class="clean-list">
+              <li><strong>Unique Identification:</strong> Distinguishes millions of hosts across LANs and the Internet.</li>
+              <li><strong>Logical Location:</strong> Identifies both the network a device belongs to and the specific host inside it.</li>
+              <li><strong>Cross-Network Routing:</strong> Physical MAC addresses only work inside a local LAN; IP addresses enable global delivery.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>How Devices Communicate</h3>
+            <ol class="step-list">
+              <li><strong>Sender builds packet:</strong> Adds its Source IP and the server&rsquo;s Destination IP.</li>
+              <li><strong>Subnet check:</strong> If on a different network, sends packet to the Default Gateway (Router).</li>
+              <li><strong>Router forwarding:</strong> Each router checks its routing table and forwards the packet closer to the target.</li>
+              <li><strong>Destination delivery:</strong> The target device verifies its IP and passes data up to the application.</li>
+            </ol>
+          </article>
+
+          <article class="info-card">
+            <h3>Role of IP in Data Communication</h3>
+            <ul class="clean-list">
+              <li><strong>Encapsulation:</strong> Wraps Transport Layer (TCP/UDP) segments inside an IP header.</li>
+              <li><strong>Addressing &amp; Path Selection:</strong> Determines the best next hop toward the destination network.</li>
+              <li><strong>Fragmentation:</strong> Splits oversized packets when traversing links with smaller MTU limits.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Basic Structure of an IP Packet -->
+        <div class="diagram-card mt-32">
+          <div class="diagram-header">
+            <div>
+              <span class="card-badge badge-blue">Illustrated Diagram</span>
+              <h3>Basic Structure of an IP Packet</h3>
+              <p>
+                Every IP packet consists of two main parts: the <strong>IP Header</strong> (control
+                and addressing metadata) and the <strong>Data Payload</strong> (actual user data).
+              </p>
+            </div>
+          </div>
+
+          <div class="diagram-media">
+            <img
+              src="assets/images/ip-packet-diagram.svg"
+              alt="Diagram showing IP Header and Data Payload along with Version, IHL, Total Length, TTL, Protocol, Checksum, Source IP, and Destination IP fields"
+            />
+          </div>
+
+          <div class="key-points-grid">
+            <div class="key-point">
+              <strong>Version (4 bits)</strong>
+              <span>Identifies IPv4 (<code>4</code>) or IPv6 (<code>6</code>).</span>
+            </div>
+            <div class="key-point">
+              <strong>TTL (Time to Live)</strong>
+              <span>Hop counter decremented by each router to prevent infinite routing loops.</span>
+            </div>
+            <div class="key-point">
+              <strong>Protocol Field</strong>
+              <span>Indicates upper-layer protocol (e.g., <code>6</code> = TCP, <code>17</code> = UDP, <code>1</code> = ICMP).</span>
+            </div>
+            <div class="key-point">
+              <strong>Source &amp; Destination IP</strong>
+              <span>32-bit addresses identifying who sent the packet and who should receive it.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. IPv4 ADDRESSING
+         ========================================================= -->
+    <section id="ipv4" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 02 &bull; IPv4 Syllabus</span>
+          <h2>IPv4 Addressing Scheme</h2>
+          <p class="section-subtitle">
+            Complete coverage of 32-bit IPv4 structure, characteristics, pros &amp; cons, Classful
+            (A–E) &amp; Classless (CIDR) addressing, and reserved addresses.
+          </p>
+        </div>
+
+        <!-- A. Introduction to IPv4 + 192.168.1.1 Breakdown -->
+        <div class="content-block">
+          <div class="block-head">
+            <span class="part-pill">Part A</span>
+            <h3>Introduction to IPv4 &amp; 32-Bit Structure</h3>
+          </div>
+          <p class="lead-text">
+            <strong>IPv4 (Internet Protocol version 4)</strong> uses a <strong>32-bit</strong>
+            binary address divided into <strong>four 8-bit octets</strong>. Because 32 binary bits
+            are hard for humans to read, each octet is converted to a decimal number between
+            <code>0</code> and <code>255</code> and separated by dots — known as
+            <strong>Dotted Decimal Notation</strong>.
+          </p>
+
+          <div class="octet-showcase">
+            <div class="octet-showcase-title">
+              Example IPv4 Address: <code>192.168.1.1</code> (4 Octets &times; 8 Bits = 32 Bits)
+            </div>
+            <div class="octet-grid">
+              <div class="octet-card">
+                <span class="octet-label">Octet 1 (8 bits)</span>
+                <span class="octet-dec">192</span>
+                <code class="octet-bin">11000000</code>
+              </div>
+              <span class="octet-dot" aria-hidden="true">.</span>
+              <div class="octet-card">
+                <span class="octet-label">Octet 2 (8 bits)</span>
+                <span class="octet-dec">168</span>
+                <code class="octet-bin">10101000</code>
+              </div>
+              <span class="octet-dot" aria-hidden="true">.</span>
+              <div class="octet-card">
+                <span class="octet-label">Octet 3 (8 bits)</span>
+                <span class="octet-dec">1</span>
+                <code class="octet-bin">00000001</code>
+              </div>
+              <span class="octet-dot" aria-hidden="true">.</span>
+              <div class="octet-card">
+                <span class="octet-label">Octet 4 (8 bits)</span>
+                <span class="octet-dec">1</span>
+                <code class="octet-bin">00000001</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. Characteristics of IPv4 -->
+        <div class="content-block mt-32">
+          <div class="block-head">
+            <span class="part-pill">Part B</span>
+            <h3>Characteristics of IPv4</h3>
+          </div>
+          <div class="grid-4">
+            <div class="info-card compact">
+              <h4>Address Size</h4>
+              <p>32 bits long, supporting 2<sup>32</sup> = <strong>4,294,967,296</strong> (~4.29 billion) unique addresses.</p>
+            </div>
+            <div class="info-card compact">
+              <h4>Address Format</h4>
+              <p>Written in <strong>dotted decimal notation</strong> (four numbers from 0 to 255 separated by periods).</p>
+            </div>
+            <div class="info-card compact">
+              <h4>Address Structure</h4>
+              <p>Logically split into two parts: <strong>Network ID</strong> (identifies network) and <strong>Host ID</strong> (identifies device).</p>
+            </div>
+            <div class="info-card compact">
+              <h4>Communication</h4>
+              <p>Supports <strong>Unicast</strong>, <strong>Broadcast</strong>, and <strong>Multicast</strong> communication modes; uses ARP &amp; DHCP.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. Advantages & Disadvantages -->
+        <div class="content-block mt-32">
+          <div class="block-head">
+            <span class="part-pill">Part C</span>
+            <h3>Advantages and Disadvantages of IPv4</h3>
+          </div>
+          <div class="grid-2">
+            <div class="info-card pros-card">
+              <div class="card-badge badge-green">Advantages</div>
+              <ul class="clean-list">
+                <li><strong>Human-Friendly Format:</strong> Dotted decimal (e.g., <code>192.168.1.1</code>) is easy to memorize and configure.</li>
+                <li><strong>Universal Compatibility:</strong> Supported by virtually every legacy and modern router, OS, and IoT device.</li>
+                <li><strong>Compact 32-Bit Size:</strong> Smaller addresses consume less memory in small routing tables.</li>
+                <li><strong>Mature Tooling:</strong> Decades of proven protocols like NAT, DHCP, and CIDR extend its usability.</li>
+              </ul>
+            </div>
+            <div class="info-card cons-card">
+              <div class="card-badge badge-violet">Disadvantages</div>
+              <ul class="clean-list">
+                <li><strong>Address Exhaustion:</strong> ~4.3 billion addresses cannot satisfy billions of smartphones, PCs, and IoT sensors (requiring NAT workarounds).</li>
+                <li><strong>No Mandatory Security:</strong> IPsec was added later as optional, unlike IPv6 where IPsec support is built-in.</li>
+                <li><strong>Broadcast Overhead:</strong> Broadcast packets (e.g., ARP requests) flood all hosts in a subnet, reducing efficiency.</li>
+                <li><strong>Complex Header Checksum:</strong> Routers must recalculate the header checksum at every hop whenever TTL changes.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. Classful Addressing Scheme -->
+        <div class="content-block mt-32">
+          <div class="block-head">
+            <span class="part-pill">Part D</span>
+            <h3>Classful Addressing Scheme (Classes A, B, C, D &amp; E)</h3>
+          </div>
+          <p class="section-note">
+            Click any class button or table row below to inspect its leading binary bits, Network ID
+            vs Host ID split, and address range.
+          </p>
+
+          <!-- Interactive Class Inspector -->
+          <div class="class-inspector" id="classInspector">
+            <div class="class-tabs" role="tablist" aria-label="IPv4 Class Selector">
+              <button type="button" class="class-tab active" data-class="A">Class A</button>
+              <button type="button" class="class-tab" data-class="B">Class B</button>
+              <button type="button" class="class-tab" data-class="C">Class C</button>
+              <button type="button" class="class-tab" data-class="D">Class D</button>
+              <button type="button" class="class-tab" data-class="E">Class E</button>
+            </div>
+            <div class="class-visual-bar" id="classVisualBar">
+              <!-- Populated/updated dynamically by script.js -->
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table classful-table" id="classfulTable">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Leading Bits</th>
+                  <th>1st Octet &amp; Address Range</th>
+                  <th>Default Subnet Mask</th>
+                  <th>Network ID / Host ID</th>
+                  <th>Main Purpose</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-class="A" class="row-class-a active-row">
+                  <td><span class="class-pill pill-a">Class A</span></td>
+                  <td><code>0</code></td>
+                  <td>1 – 126<br /><small>1.0.0.0 – 126.255.255.255</small></td>
+                  <td><code>255.0.0.0</code> (/8)</td>
+                  <td><strong>Net:</strong> 8 bits (1st octet)<br /><strong>Host:</strong> 24 bits (3 octets)</td>
+                  <td>Very large organizations &amp; ISPs (16.7M hosts/net)</td>
+                  <td><code>10.0.0.1</code> / <code>45.12.8.4</code></td>
+                </tr>
+                <tr data-class="B" class="row-class-b">
+                  <td><span class="class-pill pill-b">Class B</span></td>
+                  <td><code>10</code></td>
+                  <td>128 – 191<br /><small>128.0.0.0 – 191.255.255.255</small></td>
+                  <td><code>255.255.0.0</code> (/16)</td>
+                  <td><strong>Net:</strong> 16 bits (2 octets)<br /><strong>Host:</strong> 16 bits (2 octets)</td>
+                  <td>Medium to large enterprises &amp; universities (65,534 hosts/net)</td>
+                  <td><code>172.16.5.20</code></td>
+                </tr>
+                <tr data-class="C" class="row-class-c">
+                  <td><span class="class-pill pill-c">Class C</span></td>
+                  <td><code>110</code></td>
+                  <td>192 – 223<br /><small>192.0.0.0 – 223.255.255.255</small></td>
+                  <td><code>255.255.255.0</code> (/24)</td>
+                  <td><strong>Net:</strong> 24 bits (3 octets)<br /><strong>Host:</strong> 8 bits (1 octet)</td>
+                  <td>Small businesses, offices &amp; home LANs (254 hosts/net)</td>
+                  <td><code>192.168.1.1</code></td>
+                </tr>
+                <tr data-class="D" class="row-class-d">
+                  <td><span class="class-pill pill-d">Class D</span></td>
+                  <td><code>1110</code></td>
+                  <td>224 – 239<br /><small>224.0.0.0 – 239.255.255.255</small></td>
+                  <td>N/A (No host ID)</td>
+                  <td>All 28 remaining bits form Group ID</td>
+                  <td>Multicasting (IPTV, routing updates like OSPF 224.0.0.5)</td>
+                  <td><code>224.0.0.1</code></td>
+                </tr>
+                <tr data-class="E" class="row-class-e">
+                  <td><span class="class-pill pill-e">Class E</span></td>
+                  <td><code>1111</code></td>
+                  <td>240 – 255<br /><small>240.0.0.0 – 255.255.255.255</small></td>
+                  <td>N/A (Reserved)</td>
+                  <td>Reserved space</td>
+                  <td>Research, testing &amp; experimental future use</td>
+                  <td><code>240.0.0.1</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            Note: <code>127.0.0.0 – 127.255.255.255</code> sits between Class A and B and is reserved for Loopback testing.
+          </p>
+        </div>
+
+        <!-- E. Classless Addressing Scheme (CIDR) -->
+        <div class="content-block mt-32">
+          <div class="block-head">
+            <span class="part-pill">Part E</span>
+            <h3>Classless Addressing Scheme (CIDR)</h3>
+          </div>
+          <div class="grid-2">
+            <div class="info-card">
+              <h4>What is CIDR?</h4>
+              <p>
+                <strong>Classless Inter-Domain Routing (CIDR)</strong> removes rigid Class A/B/C
+                boundaries. Instead, it uses a slash <strong>prefix notation</strong> (<code>/n</code>)
+                to indicate exactly how many leading bits belong to the <strong>Network portion</strong>
+                and how many remaining bits (<code>32 &minus; n</code>) belong to the
+                <strong>Host portion</strong>.
+              </p>
+              <ul class="clean-list">
+                <li>Reduces IP address wastage compared to fixed classes.</li>
+                <li>Enables route aggregation (supernetting) to keep global routing tables smaller.</li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h4>CIDR Examples: /24 vs /16</h4>
+              <div class="cidr-example-box">
+                <div class="cidr-head">
+                  <strong><code>192.168.10.0/24</code></strong>
+                  <span>Mask: <code>255.255.255.0</code></span>
+                </div>
+                <div class="bit-bar">
+                  <div class="bit-net" style="width: 75%">Network Portion (24 bits)</div>
+                  <div class="bit-host" style="width: 25%">Host (8b)</div>
+                </div>
+                <small>2<sup>8</sup> &minus; 2 = <strong>254 usable hosts</strong></small>
+              </div>
+
+              <div class="cidr-example-box mt-16">
+                <div class="cidr-head">
+                  <strong><code>172.16.0.0/16</code></strong>
+                  <span>Mask: <code>255.255.0.0</code></span>
+                </div>
+                <div class="bit-bar">
+                  <div class="bit-net" style="width: 50%">Network Portion (16 bits)</div>
+                  <div class="bit-host" style="width: 50%">Host Portion (16 bits)</div>
+                </div>
+                <small>2<sup>16</sup> &minus; 2 = <strong>65,534 usable hosts</strong></small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- G. Reserved IPv4 Addresses -->
+        <div class="content-block mt-32">
+          <div class="block-head">
+            <span class="part-pill">Part G</span>
+            <h3>Reserved &amp; Special-Purpose IPv4 Addresses</h3>
+          </div>
+          <div class="grid-4">
+            <div class="info-card compact">
+              <code class="reserved-ip">127.0.0.1</code>
+              <h4>Loopback Address</h4>
+              <p>Part of <code>127.0.0.0/8</code>. Points back to the local machine itself to test whether the TCP/IP stack is working properly.</p>
+            </div>
+            <div class="info-card compact">
+              <code class="reserved-ip">0.0.0.0</code>
+              <h4>Unspecified / Default</h4>
+              <p>Used by a host before receiving an IP from DHCP, or in routing tables to represent the default route (all networks).</p>
+            </div>
+            <div class="info-card compact">
+              <code class="reserved-ip">255.255.255.255</code>
+              <h4>Limited Broadcast</h4>
+              <p>Sends a packet to every host on the current local network segment; routers never forward it outside the LAN.</p>
+            </div>
+            <div class="info-card compact">
+              <code class="reserved-ip">Private IP Ranges</code>
+              <h4>RFC 1918 Local LANs</h4>
+              <p>
+                Not routable on the public Internet:<br />
+                &bull; <code>10.0.0.0/8</code><br />
+                &bull; <code>172.16.0.0/12</code><br />
+                &bull; <code>192.168.0.0/16</code>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5F / SUBNETTING AND SUBNET MASKING
+         ========================================================= -->
+    <section id="subnetting" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 03 &bull; IPv4 Part F</span>
+          <h2>Subnetting &amp; Subnet Masking</h2>
+          <p class="section-subtitle">
+            Learn how large networks are logically divided into smaller, faster, and more secure
+            subnetworks with clear formulas and step-by-step calculations.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="info-card">
+            <h3>What is Subnetting?</h3>
+            <p>
+              <strong>Subnetting</strong> is the process of borrowing bits from the Host ID portion
+              and assigning them to the Network ID portion to divide one large IP network into
+              multiple smaller subnetworks (subnets).
+            </p>
+            <ul class="clean-list">
+              <li>Reduces broadcast traffic congestion.</li>
+              <li>Improves security by isolating departments.</li>
+              <li>Minimizes IP address waste.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Key Subnetting Terms</h3>
+            <ul class="clean-list">
+              <li><strong>Subnet Mask:</strong> 32-bit pattern of consecutive <code>1</code>s (Network) followed by <code>0</code>s (Host).</li>
+              <li><strong>Network Address:</strong> First IP in a subnet (all host bits = <code>0</code>). Cannot be assigned to a host.</li>
+              <li><strong>Broadcast Address:</strong> Last IP in a subnet (all host bits = <code>1</code>). Reaches all hosts in that subnet.</li>
+              <li><strong>Host Addresses:</strong> All IPs strictly between Network and Broadcast addresses.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Essential Formulas</h3>
+            <div class="formula-box">
+              <div><strong>Number of Subnets:</strong> <code>2<sup>s</sup></code> (where <em>s</em> = borrowed bits)</div>
+              <div><strong>Total Addresses per Subnet:</strong> <code>2<sup>h</sup></code> (where <em>h</em> = host bits)</div>
+              <div><strong>Available Usable Hosts:</strong> <code>2<sup>h</sup> &minus; 2</code></div>
+              <div><strong>Block Size (Increment):</strong> <code>256 &minus; interesting mask octet</code></div>
+            </div>
+            <p class="mt-12">
+              <a href="#calculator" class="inline-link">Try these live in the IPv4 Subnet Calculator &rarr;</a>
+            </p>
+          </article>
+        </div>
+
+        <!-- Step-by-step Subnetting Calculation -->
+        <div class="diagram-card mt-32">
+          <span class="card-badge badge-cyan">Step-by-Step Solved Example</span>
+          <h3>Divide <code>192.168.10.0/24</code> into 4 Equal Subnets</h3>
+          <div class="steps-grid">
+            <div class="calc-step">
+              <span class="step-num">1</span>
+              <div>
+                <h4>Find Borrowed Bits (<em>s</em>)</h4>
+                <p>We need 4 subnets. Since 2<sup>s</sup> &ge; 4 &rArr; 2<sup>2</sup> = 4, we borrow <strong>s = 2 bits</strong> from the last octet.</p>
+              </div>
+            </div>
+            <div class="calc-step">
+              <span class="step-num">2</span>
+              <div>
+                <h4>New Prefix &amp; Subnet Mask</h4>
+                <p>New prefix = <code>24 + 2 = /26</code>. Binary last octet: <code>11000000</code> = <code>192</code>. Mask = <code>255.255.255.192</code>.</p>
+              </div>
+            </div>
+            <div class="calc-step">
+              <span class="step-num">3</span>
+              <div>
+                <h4>Host Bits &amp; Usable Hosts</h4>
+                <p>Remaining host bits <em>h</em> = <code>32 &minus; 26 = 6</code>. Usable hosts = 2<sup>6</sup> &minus; 2 = 64 &minus; 2 = <strong>62 hosts/subnet</strong>.</p>
+              </div>
+            </div>
+            <div class="calc-step">
+              <span class="step-num">4</span>
+              <div>
+                <h4>Find Block Size</h4>
+                <p>Block size = <code>256 &minus; 192 = 64</code>. Subnets increment by 64 in the 4th octet: <code>0, 64, 128, 192</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive mt-24">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Subnet #</th>
+                  <th>Network Address</th>
+                  <th>First Usable Host</th>
+                  <th>Last Usable Host</th>
+                  <th>Broadcast Address</th>
+                  <th>Usable Hosts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Subnet 1</td>
+                  <td><code>192.168.10.0/26</code></td>
+                  <td><code>192.168.10.1</code></td>
+                  <td><code>192.168.10.62</code></td>
+                  <td><code>192.168.10.63</code></td>
+                  <td>62</td>
+                </tr>
+                <tr>
+                  <td>Subnet 2</td>
+                  <td><code>192.168.10.64/26</code></td>
+                  <td><code>192.168.10.65</code></td>
+                  <td><code>192.168.10.126</code></td>
+                  <td><code>192.168.10.127</code></td>
+                  <td>62</td>
+                </tr>
+                <tr>
+                  <td>Subnet 3</td>
+                  <td><code>192.168.10.128/26</code></td>
+                  <td><code>192.168.10.129</code></td>
+                  <td><code>192.168.10.190</code></td>
+                  <td><code>192.168.10.191</code></td>
+                  <td>62</td>
+                </tr>
+                <tr>
+                  <td>Subnet 4</td>
+                  <td><code>192.168.10.192/26</code></td>
+                  <td><code>192.168.10.193</code></td>
+                  <td><code>192.168.10.254</code></td>
+                  <td><code>192.168.10.255</code></td>
+                  <td>62</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. IPv6 ADDRESSING
+         ========================================================= -->
+    <section id="ipv6" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 04 &bull; Next-Gen Protocol</span>
+          <h2>IPv6 Addressing Architecture</h2>
+          <p class="section-subtitle">
+            Explore 128-bit hexadecimal IPv6 addresses, why IPv6 replaced IPv4 limits, addressing
+            modes, address types, and special prefixes.
+          </p>
+        </div>
+
+        <!-- A. Introduction to IPv6 & 8-Group Diagram -->
+        <div class="grid-2">
+          <article class="info-card">
+            <div class="card-badge badge-cyan">Part A &bull; Introduction</div>
+            <h3>What is IPv6 &amp; Why Was It Introduced?</h3>
+            <p>
+              <strong>IPv6 (Internet Protocol version 6)</strong> is the modern successor to IPv4.
+              It was introduced by the IETF because IPv4&rsquo;s 4.3 billion addresses ran out due
+              to smartphones, cloud servers, and billions of IoT devices.
+            </p>
+            <ul class="clean-list">
+              <li><strong>128-Bit Address:</strong> Provides 2<sup>128</sup> &approx; 3.4 &times; 10<sup>38</sup> addresses.</li>
+              <li><strong>Hexadecimal Notation:</strong> Uses digits <code>0–9</code> and letters <code>A–F</code>.</li>
+              <li><strong>Eight Groups (Hextets):</strong> 8 groups of 4 hex digits (16 bits each) separated by colons (<code>:</code>).</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <div class="card-badge badge-blue">Part B &bull; Characteristics</div>
+            <h3>Key Characteristics of IPv6</h3>
+            <ul class="clean-list">
+              <li><strong>Massive Address Space:</strong> Virtually inexhaustible supply without relying on NAT.</li>
+              <li><strong>Simplified Fixed Header:</strong> 40-byte fixed header with only 8 fields (faster router processing).</li>
+              <li><strong>Auto-Configuration (SLAAC):</strong> Devices automatically generate valid IPs using router advertisements.</li>
+              <li><strong>No Broadcast Addressing:</strong> Broadcasts are eliminated and replaced by efficient Multicast &amp; Anycast.</li>
+              <li><strong>Built-In IPsec Support:</strong> End-to-end encryption and authentication integrated into the standard.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Mandatory 8-Group Visual Diagram -->
+        <div class="diagram-card mt-32">
+          <div class="ipv6-diagram-top">
+            <div>
+              <span class="card-badge badge-blue">Visual Diagram &bull; Eight 16-Bit Groups</span>
+              <h3>Anatomy of an IPv6 Address</h3>
+              <p>Example: <code>2001:0DB8:0001:0000:0000:0AB9:C0A8:0102</code></p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="ipv6CompressToggle">
+              Show Compressed Notation
+            </button>
+          </div>
+
+          <div class="ipv6-groups-grid" id="ipv6GroupsGrid">
+            <div class="hextet-box hextet-prefix">
+              <span class="hextet-num">Group 1</span>
+              <code class="hextet-val" data-full="2001" data-comp="2001">2001</code>
+              <span class="hextet-role">Global Prefix</span>
+            </div>
+            <div class="hextet-box hextet-prefix">
+              <span class="hextet-num">Group 2</span>
+              <code class="hextet-val" data-full="0DB8" data-comp="DB8">0DB8</code>
+              <span class="hextet-role">Global Prefix</span>
+            </div>
+            <div class="hextet-box hextet-prefix">
+              <span class="hextet-num">Group 3</span>
+              <code class="hextet-val" data-full="0001" data-comp="1">0001</code>
+              <span class="hextet-role">Global Prefix</span>
+            </div>
+            <div class="hextet-box hextet-subnet">
+              <span class="hextet-num">Group 4</span>
+              <code class="hextet-val" data-full="0000" data-comp="::">0000</code>
+              <span class="hextet-role">Subnet ID</span>
+            </div>
+            <div class="hextet-box hextet-subnet">
+              <span class="hextet-num">Group 5</span>
+              <code class="hextet-val" data-full="0000" data-comp="::">0000</code>
+              <span class="hextet-role">Interface ID</span>
+            </div>
+            <div class="hextet-box hextet-interface">
+              <span class="hextet-num">Group 6</span>
+              <code class="hextet-val" data-full="0AB9" data-comp="AB9">0AB9</code>
+              <span class="hextet-role">Interface ID</span>
+            </div>
+            <div class="hextet-box hextet-interface">
+              <span class="hextet-num">Group 7</span>
+              <code class="hextet-val" data-full="C0A8" data-comp="C0A8">C0A8</code>
+              <span class="hextet-role">Interface ID</span>
+            </div>
+            <div class="hextet-box hextet-interface">
+              <span class="hextet-num">Group 8</span>
+              <code class="hextet-val" data-full="0102" data-comp="102">0102</code>
+              <span class="hextet-role">Interface ID</span>
+            </div>
+          </div>
+
+          <div class="ipv6-compression-note" id="ipv6CompressionNote">
+            <strong>Full 128-bit form:</strong>
+            <code>2001:0DB8:0001:0000:0000:0AB9:C0A8:0102</code> (8 groups &times; 16 bits = 128 bits)
+          </div>
+        </div>
+
+        <!-- C. IPv6 Addressing Modes -->
+        <div class="content-block mt-32">
+          <div class="block-head">
+            <span class="part-pill">Part C</span>
+            <h3>IPv6 Addressing Modes</h3>
+          </div>
+          <div class="diagram-card">
+            <div class="diagram-media">
+              <img
+                src="assets/images/ipv6-modes.svg"
+                alt="Diagram illustrating IPv6 Unicast (1-to-1), Multicast (1-to-many), and Anycast (1-to-nearest) communication modes"
+              />
+            </div>
+            <div class="grid-3 mt-20">
+              <div class="mode-explain">
+                <h4>Unicast (1-to-1)</h4>
+                <p>Identifies a single network interface. A packet sent to a unicast address is delivered to that exact device.</p>
+              </div>
+              <div class="mode-explain">
+                <h4>Multicast (1-to-Many)</h4>
+                <p>Identifies a group of interfaces. A packet is delivered efficiently to all devices subscribed to that multicast group.</p>
+              </div>
+              <div class="mode-explain">
+                <h4>Anycast (1-to-Nearest)</h4>
+                <p>Assigned to multiple servers/routers sharing the same address; routers deliver the packet to the topologically nearest one.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. IPv6 Address Types & E. Special IPv6 Addresses -->
+        <div class="grid-2 mt-32">
+          <div class="info-card">
+            <div class="card-badge badge-blue">Part D</div>
+            <h3>IPv6 Address Types</h3>
+            <ul class="clean-list">
+              <li><strong>Global Unicast (<code>2000::/3</code>):</strong> Publicly routable across the global Internet, similar to IPv4 public IPs.</li>
+              <li><strong>Link-Local (<code>fe80::/10</code>):</strong> Automatically configured on every interface for communication within the same local link.</li>
+              <li><strong>Unique Local (<code>fc00::/7</code> / <code>fd00::/8</code>):</strong> Private addresses for internal organizations, not routed on the public Internet.</li>
+              <li><strong>Multicast (<code>ff00::/8</code>):</strong> One-to-many group addresses used for neighbor discovery, routing protocols, and streaming.</li>
+              <li><strong>Loopback (<code>::1/128</code>):</strong> Self-test address for the local host.</li>
+              <li><strong>Unspecified (<code>::/128</code>):</strong> Represents the absence of an address during initial startup.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <div class="card-badge badge-cyan">Part E</div>
+            <h3>Special IPv6 Addresses</h3>
+            <div class="table-responsive">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>Address / Prefix</th>
+                    <th>Name &amp; Meaning</th>
+                    <th>Usage Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>::1</code></td>
+                    <td><strong>Loopback</strong> (equivalent to IPv4 <code>127.0.0.1</code>)</td>
+                    <td><code>ping ::1</code> tests local IPv6 stack</td>
+                  </tr>
+                  <tr>
+                    <td><code>::</code></td>
+                    <td><strong>Unspecified</strong> (equivalent to <code>0.0.0.0</code>)</td>
+                    <td>Source IP while requesting DHCPv6/DAD</td>
+                  </tr>
+                  <tr>
+                    <td><code>fe80::/10</code></td>
+                    <td><strong>Link-Local</strong> (non-routable past router)</td>
+                    <td><code>fe80::1a2b:3cff:fe4d:5e6f</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>ff00::/8</code></td>
+                    <td><strong>Multicast</strong> prefix</td>
+                    <td><code>ff02::1</code> (All nodes on local link)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. IPv4 VS IPv6 COMPARISON
+         ========================================================= -->
+    <section id="comparison" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 05 &bull; Side-by-Side Analysis</span>
+          <h2>IPv4 vs IPv6 Comparison</h2>
+          <p class="section-subtitle">
+            Compare architecture, header efficiency, configuration, broadcast behavior, security, and
+            allocation between IPv4 and IPv6.
+          </p>
+        </div>
+
+        <div class="grid-2 mb-28">
+          <div class="compare-highlight compare-v4">
+            <div class="compare-head">
+              <img src="assets/icons/ipv4.svg" alt="" width="40" height="40" />
+              <div>
+                <h3>IPv4 (1981 Standard)</h3>
+                <span>32-Bit &bull; Dotted Decimal</span>
+              </div>
+            </div>
+            <p>
+              Foundational Internet addressing scheme with ~4.3 billion addresses, variable 20–60
+              byte header, broadcast support, and widespread reliance on NAT.
+            </p>
+          </div>
+
+          <div class="compare-highlight compare-v6">
+            <div class="compare-head">
+              <img src="assets/icons/ipv6.svg" alt="" width="40" height="40" />
+              <div>
+                <h3>IPv6 (Modern Standard)</h3>
+                <span>128-Bit &bull; Colon Hexadecimal</span>
+              </div>
+            </div>
+            <p>
+              Next-generation protocol offering 340 undecillion addresses, fixed 40-byte header,
+              plug-and-play SLAAC configuration, built-in IPsec, and no broadcasts.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-responsive comparison-table-wrap">
+          <table class="data-table comparison-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="col-v4">IPv4</th>
+                <th class="col-v6">IPv6</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Address Size</strong></td>
+                <td>32 bits (4 bytes)</td>
+                <td>128 bits (16 bytes)</td>
+              </tr>
+              <tr>
+                <td><strong>Address Format</strong></td>
+                <td>4 decimal octets separated by dots (<code>.</code>)</td>
+                <td>8 hexadecimal groups separated by colons (<code>:</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Address Space</strong></td>
+                <td>2<sup>32</sup> &approx; 4.29 billion addresses</td>
+                <td>2<sup>128</sup> &approx; 3.4 &times; 10<sup>38</sup> addresses</td>
+              </tr>
+              <tr>
+                <td><strong>Header Structure</strong></td>
+                <td>Variable 20–60 bytes, 12+ fields, includes Header Checksum</td>
+                <td>Fixed 40 bytes, 8 fields, no Header Checksum (faster routing)</td>
+              </tr>
+              <tr>
+                <td><strong>Configuration</strong></td>
+                <td>Manual static configuration or DHCPv4</td>
+                <td>SLAAC (Stateless Auto-Configuration), DHCPv6, or Manual</td>
+              </tr>
+              <tr>
+                <td><strong>Broadcast Support</strong></td>
+                <td>Supported (<code>255.255.255.255</code> / subnet broadcast)</td>
+                <td>Not supported (uses Multicast &amp; Anycast instead)</td>
+              </tr>
+              <tr>
+                <td><strong>Address Notation</strong></td>
+                <td>Dotted Decimal (e.g., <code>192.168.1.1</code>)</td>
+                <td>Hexadecimal Colon Notation (e.g., <code>2001:0DB8::1</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Security Support</strong></td>
+                <td>Optional IPsec (added later)</td>
+                <td>IPsec security support built into protocol architecture</td>
+              </tr>
+              <tr>
+                <td><strong>Address Allocation</strong></td>
+                <td>Classful / CIDR with heavy NAT usage for private networks</td>
+                <td>Hierarchical RIR prefix allocation; NAT generally unnecessary</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. INTERACTIVE NETWORK VISUALIZATION
+         ========================================================= -->
+    <section id="visualization" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Interactive Lab 01 &bull; Visual Simulator</span>
+          <h2>Interactive Network Visualization</h2>
+          <p class="section-subtitle">
+            Click any network device to inspect its role, animate live data packets, and switch
+            between IPv4, IPv6, Network/Host bit split, and Subnetting demonstrations.
+          </p>
+        </div>
+
+        <div class="viz-shell">
+          <div class="viz-toolbar">
+            <div class="viz-mode-tabs" role="tablist" aria-label="Visualization Demonstration Modes">
+              <button type="button" class="viz-tab active" data-mode="ipv4">IPv4 Communication</button>
+              <button type="button" class="viz-tab" data-mode="ipv6">IPv6 Communication</button>
+              <button type="button" class="viz-tab" data-mode="nethost">Network &amp; Host Portion</button>
+              <button type="button" class="viz-tab" data-mode="subnetting">Subnetting</button>
+            </div>
+            <div class="viz-playback">
+              <button type="button" class="btn btn-primary btn-sm" id="vizPlayBtn">Pause Packet</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="vizReplayBtn">Replay</button>
+            </div>
+          </div>
+
+          <div class="viz-main-grid">
+            <!-- Network Diagram Stage -->
+            <div class="viz-stage">
+              <div class="viz-status-bar">
+                <span class="status-dot"></span>
+                <span id="vizModeBanner">IPv4 Packet Flow: Computer A (192.168.1.10) &rarr; Switch &rarr; Router &rarr; Server (203.0.113.50)</span>
+              </div>
+
+              <div class="viz-svg-wrap">
+                <svg id="networkVizSvg" viewBox="0 0 760 320" role="img" aria-label="Interactive network topology diagram with Computer A, Switch, Router, Server, and Computer B">
+                  <!-- Subnet Background Zones (Visible in Subnetting / NetHost modes) -->
+                  <rect id="zoneLeft" x="18" y="24" width="320" height="272" rx="20" fill="#EAF3FF" stroke="#3B82F6" stroke-dasharray="6 4" opacity="0.55" />
+                  <text id="zoneLeftLabel" x="34" y="48" font-size="12" font-weight="700" fill="#2563EB">LAN Subnet A: 192.168.1.0/24</text>
+
+                  <rect id="zoneRight" x="422" y="24" width="320" height="272" rx="20" fill="#E8FAFF" stroke="#06B6D4" stroke-dasharray="6 4" opacity="0.55" />
+                  <text id="zoneRightLabel" x="438" y="48" font-size="12" font-weight="700" fill="#0E7490">Remote Network: 203.0.113.0/24</text>
+
+                  <!-- Network Cables -->
+                  <line x1="115" y1="105" x2="235" y2="165" class="net-link" />
+                  <line x1="115" y1="228" x2="235" y2="165" class="net-link" />
+                  <line x1="275" y1="165" x2="380" y2="165" class="net-link net-link-active" />
+                  <line x1="420" y1="165" x2="615" y2="165" class="net-link net-link-active" />
+
+                  <!-- Animated Data Packet -->
+                  <g id="vizPacket" transform="translate(115, 105)">
+                    <rect x="-42" y="-16" width="84" height="32" rx="16" fill="#2563EB" />
+                    <text id="vizPacketText" x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">IPv4 Pkt</text>
+                  </g>
+
+                  <!-- Device: Computer A -->
+                  <g class="viz-node selected" data-device="computerA" tabindex="0" role="button" aria-label="Inspect Computer A">
+                    <rect x="40" y="68" width="110" height="78" rx="14" class="node-card" />
+                    <image href="assets/icons/computer.svg" x="77" y="75" width="36" height="36" />
+                    <text x="95" y="125" text-anchor="middle" class="node-title">Computer A</text>
+                    <text id="ipCompA" x="95" y="139" text-anchor="middle" class="node-ip">192.168.1.10</text>
+                  </g>
+
+                  <!-- Device: Computer B -->
+                  <g class="viz-node" data-device="computerB" tabindex="0" role="button" aria-label="Inspect Computer B">
+                    <rect x="40" y="192" width="110" height="78" rx="14" class="node-card" />
+                    <image href="assets/icons/computer.svg" x="77" y="199" width="36" height="36" />
+                    <text x="95" y="249" text-anchor="middle" class="node-title">Computer B</text>
+                    <text id="ipCompB" x="95" y="263" text-anchor="middle" class="node-ip">192.168.1.25</text>
+                  </g>
+
+                  <!-- Device: Switch -->
+                  <g class="viz-node" data-device="switch" tabindex="0" role="button" aria-label="Inspect Switch">
+                    <rect x="195" y="126" width="106" height="78" rx="14" class="node-card" />
+                    <image href="assets/icons/switch.svg" x="230" y="133" width="36" height="36" />
+                    <text x="248" y="183" text-anchor="middle" class="node-title">Switch</text>
+                    <text x="248" y="197" text-anchor="middle" class="node-ip">Layer 2 LAN</text>
+                  </g>
+
+                  <!-- Device: Router -->
+                  <g class="viz-node" data-device="router" tabindex="0" role="button" aria-label="Inspect Router">
+                    <rect x="338" y="120" width="112" height="90" rx="16" class="node-card" />
+                    <image href="assets/icons/router.svg" x="374" y="128" width="40" height="40" />
+                    <text x="394" y="184" text-anchor="middle" class="node-title">Router</text>
+                    <text id="ipRouter" x="394" y="199" text-anchor="middle" class="node-ip">192.168.1.1</text>
+                  </g>
+
+                  <!-- Device: Server -->
+                  <g class="viz-node" data-device="server" tabindex="0" role="button" aria-label="Inspect Server">
+                    <rect x="570" y="122" width="124" height="86" rx="14" class="node-card" />
+                    <image href="assets/icons/server.svg" x="614" y="129" width="36" height="36" />
+                    <text x="632" y="181" text-anchor="middle" class="node-title">Server</text>
+                    <text id="ipServer" x="632" y="196" text-anchor="middle" class="node-ip">203.0.113.50</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Dynamic Mode Sub-Panel (shows interactive CIDR slider in Net/Host mode or Packet Header info) -->
+              <div class="viz-subpanel" id="vizSubpanel"></div>
+            </div>
+
+            <!-- Device Inspector Sidebar -->
+            <aside class="viz-inspector" id="vizDeviceInspector" aria-live="polite">
+              <!-- Populated by script.js -->
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. INTERACTIVE IPv4 SUBNET CALCULATOR
+         ========================================================= -->
+    <section id="calculator" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Interactive Lab 02 &bull; Practical Tool</span>
+          <h2>Interactive IPv4 Subnet Calculator</h2>
+          <p class="section-subtitle">
+            Enter an IPv4 address with a subnet mask or CIDR prefix to compute network, broadcast,
+            wildcard mask, class, and usable host ranges — including /31 and /32 edge cases.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Input Panel -->
+          <div class="calc-input-card">
+            <h3>Network Parameters</h3>
+            <form id="subnetCalcForm" novalidate>
+              <div class="form-group">
+                <label for="calcIpInput">IPv4 Address</label>
+                <input
+                  type="text"
+                  id="calcIpInput"
+                  value="192.168.1.45"
+                  placeholder="e.g., 192.168.1.45"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="calcMaskInput">Subnet Mask or CIDR Prefix</label>
+                <input
+                  type="text"
+                  id="calcMaskInput"
+                  value="/24"
+                  placeholder="e.g., /24, 24, or 255.255.255.0"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="calcCidrSelect">Quick CIDR Select</label>
+                <select id="calcCidrSelect" aria-label="Select CIDR Prefix"></select>
+              </div>
+
+              <div class="calc-presets">
+                <span class="preset-label">Presets:</span>
+                <button type="button" class="preset-btn" data-ip="192.168.1.45" data-mask="/24">192.168.1.45/24</button>
+                <button type="button" class="preset-btn" data-ip="172.16.45.130" data-mask="/20">172.16.45.130/20</button>
+                <button type="button" class="preset-btn" data-ip="10.0.0.5" data-mask="255.0.0.0">10.0.0.5 / 255.0.0.0</button>
+                <button type="button" class="preset-btn" data-ip="192.168.10.5" data-mask="/31">/31 Point-to-Point</button>
+                <button type="button" class="preset-btn" data-ip="8.8.8.8" data-mask="/32">/32 Single Host</button>
+              </div>
+
+              <div class="form-error" id="calcErrorMsg" role="alert" hidden></div>
+
+              <div class="calc-actions">
+                <button type="submit" class="btn btn-primary">Calculate</button>
+                <button type="button" class="btn btn-secondary" id="calcResetBtn">Reset</button>
+                <button type="button" class="btn btn-outline" id="calcCopyBtn">Copy Result</button>
+              </div>
+              <div class="copy-feedback" id="calcCopyFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Output Results Grid -->
+          <div class="calc-results-wrap">
+            <div class="calc-results-grid" id="calcResultsGrid">
+              <div class="result-card">
+                <span class="result-label">Network Address</span>
+                <strong class="result-value" id="resNetwork">192.168.1.0</strong>
+              </div>
+              <div class="result-card">
+                <span class="result-label">Broadcast Address</span>
+                <strong class="result-value" id="resBroadcast">192.168.1.255</strong>
+              </div>
+              <div class="result-card">
+                <span class="result-label">Subnet Mask</span>
+                <strong class="result-value" id="resMask">255.255.255.0 (/24)</strong>
+              </div>
+              <div class="result-card">
+                <span class="result-label">Wildcard Mask</span>
+                <strong class="result-value" id="resWildcard">0.0.0.255</strong>
+              </div>
+              <div class="result-card">
+                <span class="result-label">Address Class</span>
+                <strong class="result-value" id="resClass">Class C</strong>
+              </div>
+              <div class="result-card">
+                <span class="result-label">First Usable Host</span>
+                <strong class="result-value" id="resFirstHost">192.168.1.1</strong>
+              </div>
+              <div class="result-card">
+                <span class="result-label">Last Usable Host</span>
+                <strong class="result-value" id="resLastHost">192.168.1.254</strong>
+              </div>
+              <div class="result-card">
+                <span class="result-label">Usable Hosts</span>
+                <strong class="result-value highlight-green" id="resUsableHosts">254</strong>
+              </div>
+              <div class="result-card">
+                <span class="result-label">Total Addresses</span>
+                <strong class="result-value" id="resTotalAddrs">256</strong>
+              </div>
+            </div>
+
+            <div class="calc-binary-card" id="calcBinaryCard">
+              <div class="binary-row">
+                <span>IPv4 Binary:</span>
+                <code id="resIpBinary">11000000.10101000.00000001.00101101</code>
+              </div>
+              <div class="binary-row">
+                <span>Mask Binary:</span>
+                <code id="resMaskBinary">11111111.11111111.11111111.00000000</code>
+              </div>
+              <div class="calc-edge-note" id="calcEdgeNote" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. IP ADDRESS EXPLORER
+         ========================================================= -->
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Interactive Lab 03 &bull; Address Inspector</span>
+          <h2>IP Address Explorer</h2>
+          <p class="section-subtitle">
+            Analyze any IPv4 or IPv6 address to inspect its version, format, category,
+            public/private classification, and special-purpose RFC status.
+          </p>
+        </div>
+
+        <div class="explorer-card">
+          <form id="explorerForm" class="explorer-form" novalidate>
+            <input
+              type="text"
+              id="explorerIpInput"
+              value="192.168.1.1"
+              placeholder="Enter any IPv4 or IPv6 address (e.g., 8.8.8.8 or fe80::1)"
+              aria-label="Enter IP address to explore"
+            />
+            <button type="submit" class="btn btn-primary">Analyze IP</button>
+          </form>
+
+          <div class="explorer-chips">
+            <span>Try samples:</span>
+            <button type="button" class="chip-btn" data-ip="192.168.1.1">192.168.1.1</button>
+            <button type="button" class="chip-btn" data-ip="8.8.8.8">8.8.8.8</button>
+            <button type="button" class="chip-btn" data-ip="127.0.0.1">127.0.0.1</button>
+            <button type="button" class="chip-btn" data-ip="169.254.10.5">169.254.10.5</button>
+            <button type="button" class="chip-btn" data-ip="224.0.0.1">224.0.0.1</button>
+            <button type="button" class="chip-btn" data-ip="fe80::1">fe80::1</button>
+            <button type="button" class="chip-btn" data-ip="2001:0db8::1">2001:0db8::1</button>
+            <button type="button" class="chip-btn" data-ip="::1">::1</button>
+            <button type="button" class="chip-btn" data-ip="fd12:3456:789a::1">fd12:3456:789a::1</button>
+          </div>
+
+          <div class="explorer-results-grid" id="explorerResultsGrid">
+            <div class="result-card">
+              <span class="result-label">Address Version</span>
+              <strong class="result-value" id="expVersion">IPv4</strong>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Validity</span>
+              <strong class="result-value highlight-green" id="expValidity">Valid</strong>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Address Format</span>
+              <strong class="result-value" id="expFormat">Dotted Decimal (32-bit)</strong>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Address Category</span>
+              <strong class="result-value" id="expCategory">Private Unicast (Class C)</strong>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Private / Public Status</span>
+              <strong class="result-value" id="expScope">Private (RFC 1918)</strong>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Special-Purpose Status</span>
+              <strong class="result-value" id="expSpecial">Internal LAN Only (Not Publicly Routable)</strong>
+            </div>
+          </div>
+
+          <div class="explorer-detail-bar" id="explorerDetailBar">
+            <strong>Representation:</strong> <code id="expNormalized">192.168.1.1</code> &bull;
+            <span id="expBinaryOrExpanded">Binary: 11000000.10101000.00000001.00000001</span>
+          </div>
+
+          <div class="privacy-notice" role="note">
+            <strong>Educational Disclaimer:</strong> Public or private classification only
+            describes technical IP allocation and routing scope. It <strong>does not identify the
+            real owner, individual subscriber, or exact physical location</strong> of an IP address.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         11. INTERACTIVE QUIZ SECTION (20 QUESTIONS)
+         ========================================================= -->
+    <section id="quiz" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 06 &bull; Self-Assessment</span>
+          <h2>Computer Networks IP Quiz (20 Questions)</h2>
+          <p class="section-subtitle">
+            Test your understanding of IP Protocol, IPv4, IPv6, IP Classes, Subnetting, Subnet
+            Masks, and Reserved Addresses with instant feedback and explanations.
+          </p>
+        </div>
+
+        <div class="quiz-card" id="quizContainer">
+          <!-- Quiz Active View -->
+          <div id="quizActiveView">
+            <div class="quiz-top-bar">
+              <div class="quiz-meta">
+                <span class="quiz-progress-text" id="quizProgressText">Question 1 of 20</span>
+                <span class="quiz-topic-badge" id="quizTopicBadge">IP Protocol</span>
+              </div>
+              <div class="quiz-score-pill">
+                Score: <strong id="quizLiveScore">0</strong> / 20
+              </div>
+            </div>
+
+            <div class="quiz-progress-track" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width: 5%"></div>
+            </div>
+
+            <h3 class="quiz-question" id="quizQuestionText">Loading question...</h3>
+
+            <div class="quiz-options" id="quizOptions" role="radiogroup" aria-label="Quiz answer choices"></div>
+
+            <div class="quiz-feedback" id="quizFeedback" hidden>
+              <strong id="quizFeedbackTitle"></strong>
+              <p id="quizFeedbackExplain"></p>
+            </div>
+
+            <div class="quiz-controls">
+              <button type="button" class="btn btn-secondary" id="quizPrevBtn" disabled>
+                &larr; Previous Question
+              </button>
+              <div class="quiz-dots" id="quizDots" aria-label="Question navigator"></div>
+              <button type="button" class="btn btn-primary" id="quizNextBtn">
+                Next Question &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Final Result View -->
+          <div id="quizResultView" hidden>
+            <div class="quiz-result-hero">
+              <span class="section-tag">Quiz Completed</span>
+              <h3 id="quizResultHeading">Great Effort!</h3>
+              <div class="result-score-circle">
+                <span id="quizFinalPercent">0%</span>
+                <small id="quizFinalScoreText">0 / 20 Correct</small>
+              </div>
+              <p id="quizResultMessage"></p>
+              <div class="quiz-result-actions">
+                <button type="button" class="btn btn-primary" id="quizRestartBtn">Restart Quiz</button>
+                <button type="button" class="btn btn-secondary" id="quizReviewBtn">Review Answers</button>
+              </div>
+            </div>
+            <div class="quiz-topic-breakdown" id="quizTopicBreakdown"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         12. STUDY MATERIALS (GTU DIPLOMA ENGINEERING)
+         ========================================================= -->
+    <section id="study-materials" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Exam Preparation &bull; GTU Diploma Engineering</span>
+          <h2>Study Materials &amp; Revision Bank</h2>
+          <p class="section-subtitle">
+            Concise exam-ready definitions, short notes, solved GTU numericals, key differences,
+            quick revision tables, and FAQs for Computer Networks (DI03000051).
+          </p>
+        </div>
+
+        <div class="study-tabs" role="tablist" aria-label="Study Material Categories">
+          <button type="button" class="study-tab active" data-tab="definitions">Definitions</button>
+          <button type="button" class="study-tab" data-tab="notes">Short Notes</button>
+          <button type="button" class="study-tab" data-tab="numericals">Solved Numericals</button>
+          <button type="button" class="study-tab" data-tab="differences">Important Differences</button>
+          <button type="button" class="study-tab" data-tab="revision">Revision Notes</button>
+          <button type="button" class="study-tab" data-tab="faqs">FAQs</button>
+        </div>
+
+        <!-- Tab 1: Definitions -->
+        <div class="study-panel active" id="tab-definitions">
+          <div class="grid-3">
+            <div class="info-card compact">
+              <h4>Internet Protocol (IP)</h4>
+              <p>A Network Layer (Layer 3) connectionless protocol responsible for logical addressing and routing packets between networks.</p>
+            </div>
+            <div class="info-card compact">
+              <h4>Subnet Mask</h4>
+              <p>A 32-bit number that separates an IPv4 address into its Network ID (bits = 1) and Host ID (bits = 0).</p>
+            </div>
+            <div class="info-card compact">
+              <h4>CIDR</h4>
+              <p>Classless Inter-Domain Routing; uses slash prefix notation (e.g., <code>/24</code>) to allocate variable-sized IP blocks flexibly.</p>
+            </div>
+            <div class="info-card compact">
+              <h4>Default Gateway</h4>
+              <p>The router interface IP address to which local devices send packets destined for external or remote networks.</p>
+            </div>
+            <div class="info-card compact">
+              <h4>NAT (Network Address Translation)</h4>
+              <p>Translates private LAN IP addresses (e.g., <code>192.168.x.x</code>) into a public IP address to access the Internet.</p>
+            </div>
+            <div class="info-card compact">
+              <h4>Loopback &amp; SLAAC</h4>
+              <p>Loopback (<code>127.0.0.1</code> / <code>::1</code>) tests local networking software; SLAAC lets IPv6 hosts auto-configure IPs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Short Notes -->
+        <div class="study-panel" id="tab-notes">
+          <div class="grid-2">
+            <article class="info-card">
+              <h4>Short Note: IPv6 Address Compression Rules</h4>
+              <ol class="step-list">
+                <li><strong>Omit Leading Zeros:</strong> In any 4-digit group, leading zeros can be removed (e.g., <code>0DB8</code> &rarr; <code>DB8</code>, <code>0001</code> &rarr; <code>1</code>, <code>0000</code> &rarr; <code>0</code>).</li>
+                <li><strong>Double Colon (<code>::</code>):</strong> One contiguous run of all-zero groups can be replaced with <code>::</code> — used <strong>at most once</strong> per address to avoid ambiguity.</li>
+                <li>Example: <code>2001:0DB8:0000:0000:0000:0000:0000:0001</code> &rarr; <code>2001:DB8::1</code>.</li>
+              </ol>
+            </article>
+            <article class="info-card">
+              <h4>Short Note: Why Classless (CIDR) Replaced Classful</h4>
+              <p>
+                Classful addressing gave organizations rigid blocks: Class C (254 hosts) was too
+                small for a 500-PC college, while Class B (65,534 hosts) wasted over 65,000 IPs!
+                CIDR solved this by allowing exact prefixes like <code>/23</code> (510 hosts) or
+                <code>/22</code> (1,022 hosts), preserving IPv4 space and shrinking router tables.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 3: Solved Numericals -->
+        <div class="study-panel" id="tab-numericals">
+          <div class="grid-2">
+            <article class="info-card">
+              <div class="card-badge badge-blue">Numerical 1</div>
+              <h4>Identify Class, Net ID &amp; Host ID of <code>172.20.14.8</code></h4>
+              <p><strong>Solution:</strong></p>
+              <ul class="clean-list">
+                <li>First octet = <code>172</code>, which lies in range <code>128–191</code> &rarr; <strong>Class B</strong>.</li>
+                <li>Default Subnet Mask for Class B = <code>255.255.0.0</code> (<code>/16</code>).</li>
+                <li><strong>Network ID:</strong> <code>172.20.0.0</code> (first two octets).</li>
+                <li><strong>Host ID:</strong> <code>14.8</code> (last two octets).</li>
+              </ul>
+            </article>
+
+            <article class="info-card">
+              <div class="card-badge badge-cyan">Numerical 2</div>
+              <h4>Find Network, Broadcast &amp; Usable Range for <code>192.168.5.75/27</code></h4>
+              <p><strong>Solution:</strong></p>
+              <ul class="clean-list">
+                <li><code>/27</code> = <code>255.255.255.224</code> (3 borrowed bits in 4th octet).</li>
+                <li>Host bits <em>h</em> = <code>32 &minus; 27 = 5</code> &rarr; Block size = 2<sup>5</sup> = 32.</li>
+                <li>Multiples of 32: <code>0, 32, 64, 96...</code> &rarr; <code>75</code> lies in block <code>64–95</code>.</li>
+                <li><strong>Network:</strong> <code>192.168.5.64</code> | <strong>Broadcast:</strong> <code>192.168.5.95</code>.</li>
+                <li><strong>Usable Hosts:</strong> <code>192.168.5.65</code> to <code>192.168.5.94</code> (30 hosts).</li>
+              </ul>
+            </article>
+
+            <article class="info-card">
+              <div class="card-badge badge-green">Numerical 3</div>
+              <h4>Calculate Usable Hosts for <code>/22</code> Prefix</h4>
+              <p><strong>Solution:</strong></p>
+              <ul class="clean-list">
+                <li>Total bits = 32; Network bits = 22 &rarr; Host bits <em>h</em> = <code>32 &minus; 22 = 10</code>.</li>
+                <li>Total addresses = 2<sup>10</sup> = 1,024.</li>
+                <li>Usable hosts = 2<sup>10</sup> &minus; 2 = 1,024 &minus; 2 = <strong>1,022 hosts</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="info-card">
+              <div class="card-badge badge-violet">Numerical 4</div>
+              <h4>Expand Compressed IPv6 Address <code>2001:DB8:1::AB9:102</code></h4>
+              <p><strong>Solution:</strong></p>
+              <ul class="clean-list">
+                <li>Count explicit groups: 5 groups (<code>2001</code>, <code>DB8</code>, <code>1</code>, <code>AB9</code>, <code>102</code>).</li>
+                <li>Total groups required = 8 &rarr; <code>::</code> represents <code>8 &minus; 5 = 3</code> zero groups.</li>
+                <li>Pad leading zeros to 4 hex digits per group:</li>
+                <li><strong>Expanded:</strong> <code>2001:0DB8:0001:0000:0000:0000:0AB9:0102</code>.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 4: Important Differences -->
+        <div class="study-panel" id="tab-differences">
+          <div class="grid-2">
+            <div class="info-card">
+              <h4>Classful vs Classless Addressing</h4>
+              <ul class="clean-list">
+                <li><strong>Classful:</strong> Fixed boundaries (/8, /16, /24); causes heavy IP wastage; no mask transmitted in older routing protocols.</li>
+                <li><strong>Classless (CIDR):</strong> Flexible prefix lengths (/0–/32); efficient IP utilization; supports VLSM &amp; route summarization.</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>Public IP vs Private IP</h4>
+              <ul class="clean-list">
+                <li><strong>Public IP:</strong> Globally unique, assigned by ISPs/RIRs, directly routable across the Internet.</li>
+                <li><strong>Private IP:</strong> Free to reuse inside LANs (<code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>); needs NAT to reach the Internet.</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>Unicast vs Multicast vs Broadcast</h4>
+              <ul class="clean-list">
+                <li><strong>Unicast:</strong> One sender to one specific receiver (1-to-1).</li>
+                <li><strong>Multicast:</strong> One sender to a subscribed group (1-to-many).</li>
+                <li><strong>Broadcast:</strong> One sender to every host in the subnet (1-to-all; IPv4 only).</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>IPv4 Header vs IPv6 Header</h4>
+              <ul class="clean-list">
+                <li><strong>IPv4:</strong> Variable 20–60 bytes, 12+ fields, checksum recalculated at every hop.</li>
+                <li><strong>IPv6:</strong> Fixed 40 bytes, 8 fields, no header checksum, faster hardware forwarding.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Revision Notes -->
+        <div class="study-panel" id="tab-revision">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>CIDR Prefix</th>
+                  <th>Subnet Mask</th>
+                  <th>Last Octet Binary</th>
+                  <th>Block Size</th>
+                  <th>Usable Hosts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/24</code></td><td><code>255.255.255.0</code></td><td><code>00000000</code></td><td>256</td><td>254</td></tr>
+                <tr><td><code>/25</code></td><td><code>255.255.255.128</code></td><td><code>10000000</code></td><td>128</td><td>126</td></tr>
+                <tr><td><code>/26</code></td><td><code>255.255.255.192</code></td><td><code>11000000</code></td><td>64</td><td>62</td></tr>
+                <tr><td><code>/27</code></td><td><code>255.255.255.224</code></td><td><code>11100000</code></td><td>32</td><td>30</td></tr>
+                <tr><td><code>/28</code></td><td><code>255.255.255.240</code></td><td><code>11110000</code></td><td>16</td><td>14</td></tr>
+                <tr><td><code>/29</code></td><td><code>255.255.255.248</code></td><td><code>11111000</code></td><td>8</td><td>6</td></tr>
+                <tr><td><code>/30</code></td><td><code>255.255.255.252</code></td><td><code>11111100</code></td><td>4</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 6: FAQs -->
+        <div class="study-panel" id="tab-faqs">
+          <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+              <button type="button" class="faq-question" aria-expanded="true">
+                Why do we subtract 2 when calculating usable hosts (2<sup>h</sup> &minus; 2)?
+                <span class="faq-toggle">+</span>
+              </button>
+              <div class="faq-answer">
+                Because in every standard IPv4 subnet, the very first address (all host bits = 0) is
+                reserved as the <strong>Network Address</strong> and the very last address (all host
+                bits = 1) is reserved as the <strong>Broadcast Address</strong>. Neither can be
+                assigned to a host interface.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                Why is 127.0.0.1 missing from Class A&rsquo;s usable range (1–126)?
+                <span class="faq-toggle">+</span>
+              </button>
+              <div class="faq-answer">
+                The entire <code>127.0.0.0/8</code> block is reserved for <strong>loopback testing</strong>
+                (localhost) so devices can test their internal network software without sending traffic
+                onto physical cables.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                How can two devices in different offices both have the IP 192.168.1.10?
+                <span class="faq-toggle">+</span>
+              </button>
+              <div class="faq-answer">
+                <code>192.168.1.10</code> is a <strong>Private IPv4 address (RFC 1918)</strong>.
+                Private IPs are only required to be unique inside their own local LAN; routers use
+                NAT to translate them to a unique public IP when accessing the Internet.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                Does IPv6 use Broadcast addresses like 255.255.255.255?
+                <span class="faq-toggle">+</span>
+              </button>
+              <div class="faq-answer">
+                No. IPv6 completely eliminates broadcast traffic because broadcasts interrupt every
+                device on a LAN. Instead, IPv6 uses targeted <strong>Multicast</strong> groups (like
+                <code>ff02::1</code> for all link-local nodes) and <strong>Anycast</strong>.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                What happens with /31 and /32 subnets in IPv4?
+                <span class="faq-toggle">+</span>
+              </button>
+              <div class="faq-answer">
+                A <code>/32</code> represents a single host route (1 usable address, e.g., loopback or
+                firewall rule). A <code>/31</code> (RFC 3021) is used on point-to-point router links
+                where both addresses are usable hosts with no separate broadcast address needed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         13. ABOUT THE PROJECT
+         ========================================================= -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-main">
+            <span class="section-tag">Academic Project</span>
+            <h2>About IPVERSE</h2>
+            <p class="about-lead">
+              IPVERSE is an educational website created to explain Internet Protocol and IP
+              addressing concepts through interactive learning, visual diagrams and practical
+              networking tools.
+            </p>
+            <p>
+              Designed specifically for Diploma Engineering students, IPVERSE transforms complex
+              binary subnetting, protocol headers, and IPv4/IPv6 concepts into clear visual models,
+              hands-on calculators, and self-assessment quizzes using pure web standards.
+            </p>
+          </div>
+
+          <div class="about-details-grid">
+            <div class="detail-tile">
+              <span class="detail-label">Subject</span>
+              <strong>Computer Networks</strong>
+            </div>
+            <div class="detail-tile">
+              <span class="detail-label">Subject Code</span>
+              <strong><code>DI03000051</code></strong>
+            </div>
+            <div class="detail-tile">
+              <span class="detail-label">Course</span>
+              <strong>Diploma Engineering</strong>
+            </div>
+            <div class="detail-tile">
+              <span class="detail-label">Semester</span>
+              <strong>3rd Semester</strong>
+            </div>
+            <div class="detail-tile detail-tile-wide">
+              <span class="detail-label">Technologies Used</span>
+              <strong>HTML5, CSS3 &amp; Vanilla JavaScript</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       14. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <img src="assets/icons/logo.svg" alt="IPVERSE Logo" class="brand-logo" width="36" height="36" />
+          <div class="brand-text">
+            <span class="brand-name">IPVERSE</span>
+            <span class="brand-tag">Explore. Connect. Understand.</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          An interactive academic platform for Diploma Engineering Computer Networks covering IPv4,
+          IPv6, Subnetting, Network Visualization, and practical IP tools.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#calculator">IPv4 Subnet Calculator</a></li>
+          <li><a href="#visualization">Network Visualizer</a></li>
+          <li><a href="#explorer">IP Address Explorer</a></li>
+          <li><a href="#quiz">20-Question Quiz</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learning Topics</h4>
+        <ul>
+          <li><a href="#introduction">Introduction to IP</a></li>
+          <li><a href="#ipv4">IPv4 &amp; Classful / CIDR</a></li>
+          <li><a href="#subnetting">Subnetting &amp; Masks</a></li>
+          <li><a href="#ipv6">IPv6 Architecture</a></li>
+          <li><a href="#comparison">IPv4 vs IPv6</a></li>
+          <li><a href="#study-materials">GTU Study Materials</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project Info</h4>
+        <ul class="footer-info-list">
+          <li><strong>Subject:</strong> Computer Networks</li>
+          <li><strong>Code:</strong> DI03000051</li>
+          <li><strong>Course:</strong> Diploma Engineering (Sem 3)</li>
+          <li><a href="#about">About IPVERSE</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 IPVERSE &ndash; IP Addressing &amp; Protocols. Built for Diploma Engineering Computer Networks (DI03000051).</p>
+      <a href="#home" class="btn btn-secondary btn-sm back-to-top" id="backToTopBtn">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
