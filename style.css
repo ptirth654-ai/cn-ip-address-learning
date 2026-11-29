@@ -84,6 +84,26 @@ code {
   padding: 2px 7px;
   border-radius: 6px;
   border: 1px solid var(--border-light);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.hero-grid > *,
+.feature-grid > *,
+.importance-banner > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.steps-grid > *,
+.key-points-grid > *,
+.viz-main-grid > *,
+.calc-layout > *,
+.calc-results-grid > *,
+.explorer-results-grid > *,
+.about-card > *,
+.about-details-grid > *,
+.footer-grid > * {
+  min-width: 0;
 }
 
 .container {
@@ -925,6 +945,7 @@ code {
 .table-responsive {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-light);
   background: var(--bg-main);
@@ -2134,6 +2155,9 @@ code {
     top: var(--header-height);
     left: 0;
     right: 0;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    z-index: 999;
     background: var(--bg-main);
     border-bottom: 1px solid var(--border-light);
     box-shadow: var(--shadow-md);
@@ -2175,14 +2199,18 @@ code {
 @media (max-width: 900px) {
   .hero-grid,
   .importance-banner,
-  .grid-3,
-  .grid-2,
-  .steps-grid,
-  .key-points-grid,
-  .footer-grid {
+  .grid-3 {
     grid-template-columns: 1fr;
   }
 
+  .hero-grid {
+    gap: 28px;
+  }
+
+  .grid-2,
+  .steps-grid,
+  .key-points-grid,
+  .footer-grid,
   .calc-results-grid,
   .explorer-results-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2194,55 +2222,207 @@ code {
 }
 
 @media (max-width: 600px) {
+  :root {
+    --header-height: 64px;
+  }
+
   .container {
     width: min(1220px, 100% - 24px);
   }
 
-  .section {
-    padding: 52px 0;
+  .navbar {
+    gap: 8px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 0;
   }
 
   .nav-search {
-    width: 140px;
+    flex: 1;
+    min-width: 96px;
+    max-width: 170px;
+    width: auto;
   }
 
   .search-results {
-    width: calc(100vw - 24px);
-    right: -52px;
+    position: fixed;
+    top: calc(var(--header-height) + 6px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 60vh;
+  }
+
+  .hero-section {
+    padding: 36px 0 48px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    margin-bottom: 24px;
   }
 
   .feature-grid,
   .grid-4,
+  .grid-2,
+  .steps-grid,
+  .key-points-grid,
+  .footer-grid,
   .calc-results-grid,
   .explorer-results-grid,
-  .importance-stats {
+  .importance-stats,
+  .about-details-grid {
     grid-template-columns: 1fr;
   }
 
   .ipv6-groups-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .octet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .octet-card {
+    min-width: 0;
+    padding: 12px 10px;
+  }
+
+  .octet-dec {
+    font-size: 1.55rem;
   }
 
   .octet-dot {
     display: none;
   }
 
-  .explorer-form {
+  .bit-bar {
     flex-direction: column;
+  }
+
+  .bit-lead,
+  .bit-net,
+  .bit-host {
+    width: 100% !important;
+    min-height: 32px;
+    font-size: 0.76rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .compact-table {
+    min-width: 300px;
   }
 
   .quiz-card,
   .about-card,
   .viz-shell,
-  .explorer-card {
-    padding: 18px;
+  .explorer-card,
+  .calc-input-card,
+  .importance-banner,
+  .info-card,
+  .diagram-card {
+    padding: 16px;
+  }
+
+  .viz-stage,
+  .viz-inspector {
+    padding: 12px;
+  }
+
+  .viz-mode-tabs {
+    width: 100%;
+  }
+
+  .viz-tab {
+    flex: 1 1 calc(50% - 8px);
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .viz-playback {
+    width: 100%;
+  }
+
+  .viz-playback .btn {
+    flex: 1;
+  }
+
+  .viz-svg-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #networkVizSvg {
+    min-width: 520px;
+  }
+
+  .explorer-form {
+    flex-direction: column;
+  }
+
+  .explorer-form .btn {
+    width: 100%;
+  }
+
+  .quiz-question {
+    font-size: 1.08rem;
+  }
+
+  .quiz-option {
+    padding: 11px 12px;
+    font-size: 0.91rem;
+    min-height: 46px;
   }
 
   .quiz-controls {
-    justify-content: center;
+    justify-content: space-between;
   }
 
-  .about-details-grid {
-    grid-template-columns: 1fr;
+  .quiz-dots {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-tag {
+    display: none;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero-cta .btn,
+  .calc-actions .btn,
+  .quiz-result-actions .btn {
+    width: 100%;
+  }
+
+  .octet-bin {
+    font-size: 0.76rem;
   }
 }
